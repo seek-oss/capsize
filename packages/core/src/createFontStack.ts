@@ -130,23 +130,27 @@ const calculateOverrideValues = ({
   return fontFace;
 };
 
+// Escapes double quotes for use inside a double quoted CSS string. Quotes that
+// are already escaped are left as is, so quoting an already quoted name again
+// does not escape them twice.
+const escapeDoubleQuotes = (value: string) => value.replace(/\\?"/g, '\\"');
+
 export const quoteIfNeeded = (name: string) => {
   const quotedMatch = name.match(/^['"](?<name>.*)['"]$/);
   if (quotedMatch && quotedMatch.groups?.name) {
     // Escape double quotes in middle of name
-    return `"${quotedMatch.groups.name.split(`"`).join(`\"`)}"`;
+    return `"${escapeDoubleQuotes(quotedMatch.groups.name)}"`;
   }
 
   if (/^"/.test(name)) {
     // Complete double quotes if incomplete and escape double quotes in middle
-    const [, ...restName] = name;
-    return `"${restName.map((x) => (x === `"` ? `\"` : x)).join('')}"`;
+    return `"${escapeDoubleQuotes(name.slice(1))}"`;
   }
 
   if (!/^[a-zA-Z\d\-_]+$/.test(name)) {
     // Wrap in quotes if contains any characters that are not letters,
     // numbers, hyphens or underscores
-    return `"${name.split(`"`).join(`\"`)}"`;
+    return `"${escapeDoubleQuotes(name)}"`;
   }
 
   return name;

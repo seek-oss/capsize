@@ -1,5 +1,13 @@
 # @capsizecss/core
 
+## 4.1.4
+
+### Patch Changes
+
+- [#277](https://github.com/seek-oss/capsize/pull/277) [`bed58f3`](https://github.com/seek-oss/capsize/commit/bed58f3ecd639ddffa4ae6b0d3b7f1289d14883e) Thanks [@rehaanajani](https://github.com/rehaanajani)! - createFontStack: Escape double quotes in font family names
+
+  Font family names containing a double quote, e.g. `"Lucida" Grande`, previously produced an unterminated CSS string such as `"Lucida" Grande"` in the `fontFamily` value and the generated `@font-face` rules. These quotes are now escaped, e.g. `"Lucida\" Grande"`.
+
 ## 4.1.3
 
 ### Patch Changes
@@ -41,7 +49,7 @@
   ```ts
   createFontStack([merriweatherSans, arial], {
     fontFaceProperties: {
-      sizeAdjust: "300%",
+      sizeAdjust: '300%',
     },
   });
   ```
@@ -103,7 +111,7 @@
 
   ```ts
   const { fontFamily, fontFaces } = createFontStack([lobster, arial], {
-    subset: "thai",
+    subset: 'thai',
   });
   ```
 
@@ -143,8 +151,8 @@
   The `fontFamily` returned from `createFontStack` now includes the original fallback font name(s). These are appended to the end of the font stack in the case the preferred font and generated fallbacks are not available.
 
   ```ts
-  import lobster from "@capsizecss/metrics/lobster";
-  import arial from "@capsizecss/metrics/arial";
+  import lobster from '@capsizecss/metrics/lobster';
+  import arial from '@capsizecss/metrics/arial';
 
   const { fontFamily } = createFontStack([lobster, arial]);
   ```
@@ -181,10 +189,10 @@
   ### Example usage
 
   ```ts
-  import { createFontStack } from "@capsizecss/core";
-  import lobster from "@capsizecss/metrics/lobster";
-  import helveticaNeue from "@capsizecss/metrics/helveticaNeue";
-  import arial from "@capsizecss/metrics/arial";
+  import { createFontStack } from '@capsizecss/core';
+  import lobster from '@capsizecss/metrics/lobster';
+  import helveticaNeue from '@capsizecss/metrics/helveticaNeue';
+  import arial from '@capsizecss/metrics/arial';
 
   const { fontFamily, fontFaces } = createFontStack([
     lobster,
@@ -203,15 +211,15 @@
   ```css
   /* `fontFaces` */
   @font-face {
-    font-family: "Lobster Fallback: Helvetica Neue";
-    src: local("Helvetica Neue");
+    font-family: 'Lobster Fallback: Helvetica Neue';
+    src: local('Helvetica Neue');
     ascent-override: 115.1741%;
     descent-override: 28.7935%;
     size-adjust: 86.8251%;
   }
   @font-face {
-    font-family: "Lobster Fallback: Arial";
-    src: local("Arial");
+    font-family: 'Lobster Fallback: Arial';
+    src: local('Arial');
     ascent-override: 113.5679%;
     descent-override: 28.392%;
     size-adjust: 88.053%;
@@ -267,9 +275,9 @@
   Accepts capsize `options` and returns a string representation of the capsize styles that can then be templated into a HTML `style` tag or appended to a stylesheet.
 
   ```ts
-  import { createStyleString } from "@capsizecss/core";
+  import { createStyleString } from '@capsizecss/core';
 
-  const capsizedStyleRule = createStyleString("capsizedText", {
+  const capsizedStyleRule = createStyleString('capsizedText', {
     fontSize: 18,
     fontMetrics: {
       // ...

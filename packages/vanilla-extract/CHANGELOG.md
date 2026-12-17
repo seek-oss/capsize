@@ -1,5 +1,12 @@
 # @capsizecss/vanilla-extract
 
+## 2.0.5
+
+### Patch Changes
+
+- Updated dependencies [[`bed58f3`](https://github.com/seek-oss/capsize/commit/bed58f3ecd639ddffa4ae6b0d3b7f1289d14883e)]:
+  - @capsizecss/core@4.1.4
+
 ## 2.0.4
 
 ### Patch Changes

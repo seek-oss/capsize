@@ -70,21 +70,39 @@ describe('createFontStack', () => {
       },
       {
         input: `Double quote in " middle of unquoted`,
-        output: `"Double quote in \" middle of unquoted"`,
+        output: `"Double quote in \\" middle of unquoted"`,
       },
       {
         input: `'Double quote in " middle of single quoted'`,
-        output: `"Double quote in \" middle of single quoted"`,
+        output: `"Double quote in \\" middle of single quoted"`,
       },
       {
         input: `"Double quote in " middle of double quoted"`,
-        output: `"Double quote in \" middle of double quoted"`,
+        output: `"Double quote in \\" middle of double quoted"`,
       },
-      { input: `"Lucida" Grande`, output: `"Lucida\" Grande"` },
+      { input: `"Lucida" Grande`, output: `"Lucida\\" Grande"` },
+      {
+        input: `"Already escaped \\" double quote"`,
+        output: `"Already escaped \\" double quote"`,
+      },
       { input: `"Lucide`, output: `"Lucide"` },
       { input: `'Lucide`, output: `"\'Lucide"` },
     ].forEach(({ input, output }) =>
       expect(quoteIfNeeded(input)).toEqual(output),
+    );
+  });
+
+  it('escapes double quotes in family names once', () => {
+    const { fontFamily, fontFaces } = createFontStack([
+      { ...merriweatherSans, familyName: 'Merriweather "Sans"' },
+      arial,
+    ]);
+
+    expect(fontFamily).toEqual(
+      '"Merriweather \\"Sans\\"", "Merriweather \\"Sans\\" Fallback", Arial',
+    );
+    expect(fontFaces).toContain(
+      'font-family: "Merriweather \\"Sans\\" Fallback";',
     );
   });
 
